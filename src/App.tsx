@@ -30,7 +30,6 @@ function App() {
           Admin Panel
         </button>
       </div>
-
       {currentView === 'homepage' ? <Homepage /> : <AdminPanel />}
     </div>
   );

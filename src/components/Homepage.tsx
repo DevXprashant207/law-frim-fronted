@@ -11,7 +11,7 @@ import Footer from './homepage/Footer';
 function Homepage() {
   return (
     <div className="min-h-screen bg-white">
-      <Header />
+      <Header cartCount={2} />
       <HeroSection />
       <AboutSection />
       <ServicesSection />
