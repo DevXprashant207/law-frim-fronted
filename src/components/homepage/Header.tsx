@@ -24,6 +24,16 @@ function Header({ cartCount = 0 }) {
     { label: "", to: "/shop" }
   ];
 
+  // Scroll to CTA section
+  const handleConsultationClick = (e: React.MouseEvent<HTMLButtonElement | HTMLAnchorElement>) => {
+    e.preventDefault();
+    const cta = document.getElementById('cta-section');
+    if (cta) {
+      cta.scrollIntoView({ behavior: 'smooth' });
+      setMobileOpen(false);
+    }
+  };
+
   return (
     <header className="fixed inset-x-0 top-0 bg-white z-50 border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -55,9 +65,17 @@ function Header({ cartCount = 0 }) {
             ))}
 
             {/* Admin link at the end */}
-            <Link to="/admin" className="text-gray-700 hover:text-amber-600 transition-colors font-medium">
+            <Link to="/admin/login" className="text-gray-700 hover:text-amber-600 transition-colors font-medium">
               Admin
             </Link>
+
+            {/* Free Consultation Button */}
+            <button
+              onClick={handleConsultationClick}
+              className="ml-4 px-5 py-2 bg-amber-600 text-white rounded-lg font-semibold shadow hover:bg-amber-700 transition-all"
+            >
+              Free Consultation
+            </button>
           </nav>
 
           {/* Right area: search + cart + mobile button */}
@@ -122,9 +140,18 @@ function Header({ cartCount = 0 }) {
                 </Link>
               ))}
 
-              <Link to="/admin" className="block text-gray-800 font-medium text-lg" onClick={() => setMobileOpen(false)}>
+              <Link to="/admin/login" className="block text-gray-800 font-medium text-lg" onClick={() => setMobileOpen(false)}>
                 Admin
               </Link>
+
+              {/* Free Consultation Button (mobile) */}
+              <a
+                href="#cta-section"
+                onClick={handleConsultationClick}
+                className="block mt-4 px-5 py-2 bg-amber-600 text-white rounded-lg font-semibold shadow hover:bg-amber-700 transition-all text-center"
+              >
+                Free Consultation
+              </a>
             </nav>
 
             <div className="mt-6 flex items-center gap-3">

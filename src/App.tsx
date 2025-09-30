@@ -1,37 +1,40 @@
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { useState } from 'react';
-import Homepage from './components/Homepage';
+import Home from './pages/Home';
+import Lawyers from './pages/Lawyers';
+import Services from './pages/Services';
+import Blog from './pages/Blog';
+import Media from './pages/Media';
+import Contact from './pages/Contact';
 import AdminPanel from './components/AdminPanel';
+import AdminLogin from './components/admin/AdminLogin';
+
+// Placeholder detail pages (to be implemented)
+function LawyerDetail() { return <div>Lawyer Detail (Dynamic Coming Soon)</div>; }
+function ServiceDetail() { return <div>Service Detail (Dynamic Coming Soon)</div>; }
+function BlogPostDetail() { return <div>Blog Post Detail (Dynamic Coming Soon)</div>; }
+function MediaDetail() { return <div>Media Detail (Dynamic Coming Soon)</div>; }
 
 function App() {
-  const [currentView, setCurrentView] = useState<'homepage' | 'admin'>('homepage');
+  const [adminLoggedIn, setAdminLoggedIn] = useState(false);
 
   return (
-    <div className="min-h-screen">
-      {/* View Toggle for Demo */}
-      <div className="fixed top-4 right-4 z-50 bg-white shadow-lg rounded-lg p-2 border">
-        <button
-          onClick={() => setCurrentView('homepage')}
-          className={`px-4 py-2 rounded-md mr-2 transition-colors ${
-            currentView === 'homepage'
-              ? 'bg-amber-600 text-white'
-              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-          }`}
-        >
-          Homepage
-        </button>
-        <button
-          onClick={() => setCurrentView('admin')}
-          className={`px-4 py-2 rounded-md transition-colors ${
-            currentView === 'admin'
-              ? 'bg-amber-600 text-white'
-              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-          }`}
-        >
-          Admin Panel
-        </button>
-      </div>
-      {currentView === 'homepage' ? <Homepage /> : <AdminPanel />}
-    </div>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/lawyers" element={<Lawyers />} />
+      <Route path="/lawyers/:id" element={<LawyerDetail />} />
+      <Route path="/services" element={<Services />} />
+      <Route path="/services/:slug" element={<ServiceDetail />} />
+      <Route path="/blog" element={<Blog />} />
+      <Route path="/blog/:slug" element={<BlogPostDetail />} />
+      <Route path="/media" element={<Media />} />
+      <Route path="/media/:id" element={<MediaDetail />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="/admin/login" element={<AdminLogin onLoginSuccess={() => setAdminLoggedIn(true)} />} />
+      <Route path="/admin" element={adminLoggedIn ? <AdminPanel /> : <Navigate to="/admin/login" replace />} />
+      {/* fallback */}
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
 
